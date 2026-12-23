@@ -44,47 +44,63 @@ curl https://www.fp16ai.com/v1/chat/completions \
   }'
 ```
 
-### Python (OpenAI SDK)
+### Python (standard library)
 
 ```python
+import json
 import os
-from openai import OpenAI
+import urllib.request
 
-client = OpenAI(
-    api_key=os.environ["FP16AI_API_KEY"],
-    base_url="https://www.fp16ai.com/v1",
+api_key = os.environ["FP16AI_API_KEY"]
+payload = {
+    "model": "deepseek-v4.1-flash-1214-un",
+    "messages": [{"role": "user", "content": "Hello"}],
+    "stream": False,
+}
+req = urllib.request.Request(
+    "https://www.fp16ai.com/v1/chat/completions",
+    data=json.dumps(payload).encode("utf-8"),
+    headers={
+        "Authorization": "Bearer " + api_key,
+        "Content-Type": "application/json",
+    },
+    method="POST",
 )
-
-resp = client.chat.completions.create(
-    model="deepseek-v4.1-flash-1214-un",
-    messages=[{"role": "user", "content": "Hello"}],
-)
-print(resp.choices[0].message.content)
+with urllib.request.urlopen(req, timeout=60) as resp:
+    data = json.loads(resp.read().decode("utf-8"))
+print(data["choices"][0]["message"]["content"])
 ```
 
-### Node.js (OpenAI SDK)
+### Node.js (built-in fetch)
 
 ```js
-import OpenAI from "openai";
+const apiKey = process.env.FP16AI_API_KEY;
+if (!apiKey) throw new Error("set FP16AI_API_KEY first");
 
-const client = new OpenAI({
-  apiKey: process.env.FP16AI_API_KEY,
-  baseURL: "https://www.fp16ai.com/v1",
+const res = await fetch("https://www.fp16ai.com/v1/chat/completions", {
+  method: "POST",
+  headers: {
+    "Authorization": `Bearer ${apiKey}`,
+    "Content-Type": "application/json",
+  },
+  body: JSON.stringify({
+    model: "deepseek-v4.1-flash-1214-un",
+    messages: [{ role: "user", content: "Hello" }],
+    stream: false,
+  }),
 });
 
-const resp = await client.chat.completions.create({
-  model: "deepseek-v4.1-flash-1214-un",
-  messages: [{ role: "user", content: "Hello" }],
-});
-console.log(resp.choices[0].message.content);
+if (!res.ok) throw new Error(`HTTP ${res.status}: ${await res.text()}`);
+const data = await res.json();
+console.log(data.choices[0].message.content);
 ```
 
 ## Files
 
 - [`models.json`](models.json) — machine-readable model IDs and snapshot prices.
 - [`curl-example.sh`](curl-example.sh) — curl example.
-- [`python-example.py`](python-example.py) — Python SDK example.
-- [`node-example.mjs`](node-example.mjs) — Node.js SDK example.
+- [`python-example.py`](python-example.py) — Python standard-library example.
+- [`node-example.mjs`](node-example.mjs) — Node.js built-in fetch example.
 
 ## Links
 
