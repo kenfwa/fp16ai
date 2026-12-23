@@ -4,10 +4,12 @@
   "docs": "https://www.fp16ai.com/docs/",
   "pricing": "https://www.fp16ai.com/pricing.html",
   "comparison": "https://www.fp16ai.com/compare/",
+  "data_retention": "https://www.fp16ai.com/legal/data-processing.html",
   "api_base": "https://www.fp16ai.com/v1",
   "currency": "CNY",
   "price_unit": "per 1M tokens",
-  "updated": "2026-12-23",
+  "data_policy": "ZRD (zero retention): prompts and model outputs are not stored; metadata is retained short-term for billing, reconciliation, troubleshooting and abuse prevention.",
+  "updated": "2026-12-24",
   "models": [
     {
       "id": "deepseek-v4.1-flash-1214-cyber",
@@ -17,7 +19,7 @@
       "max_output": "128K",
       "input": 1.65,
       "output": 5.5,
-      "cache_read": 0.44
+      "cache_read": 0.4
     },
     {
       "id": "deepseek-v4.1-flash-1214-un",
@@ -25,9 +27,9 @@
       "plan": "special (off-peak from-price)",
       "context": "900K",
       "max_output": "128K",
-      "input": 0.84,
-      "output": 2.94,
-      "cache_read": 0.22
+      "input": 0.56,
+      "output": 2.66,
+      "cache_read": 0.19
     },
     {
       "id": "glm-5.3-cyber",
@@ -52,12 +54,12 @@
     {
       "id": "kimi-k3.1-pro-ad",
       "name": "Kimi 3.1 Pro",
-      "plan": "trial price",
+      "plan": "standard",
       "context": "1M",
       "max_output": "128K",
-      "input": 33,
-      "output": 60.5,
-      "cache_read": 3.85
+      "input": 24.2,
+      "output": 44,
+      "cache_read": 4.54
     }
   ]
 }

@@ -15,18 +15,22 @@ OpenAI-compatible API for abliterated (low-refusal) DeepSeek, GLM and Kimi model
 | Model | Model ID | Context | Max output | Input (CNY / 1M) | Output (CNY / 1M) |
 |---|---|---|---:|---:|---:|
 | DeepSeek V4.1 1214 (stable) | `deepseek-v4.1-flash-1214-cyber` | 1M | 128K | 1.65 | 5.5 |
-| DeepSeek V4.1 1214 (special) | `deepseek-v4.1-flash-1214-un` | 900K | 128K | from 0.84 | from 2.94 |
+| DeepSeek V4.1 1214 (special) | `deepseek-v4.1-flash-1214-un` | 900K | 128K | from 0.56 | from 2.66 |
 | GLM 5.3 | `glm-5.3-cyber` | 1M | 128K | 8.8 | 22 |
 | GLM 5.3 Flash | `glm-5.3-flash-cyber` | 1M | 128K | 1.32 | 4.4 |
-| Kimi 3.1 Pro (trial price) | `kimi-k3.1-pro-ad` | 1M | 128K | 33 | 60.5 |
+| Kimi 3.1 Pro | `kimi-k3.1-pro-ad` | 1M | 128K | 24.2 | 44 |
 
-Prices are shown in CNY per 1M tokens and are a snapshot. See the pricing page and model plaza for live prices, peak-hour pricing and group availability. Kimi 3.1 Pro is currently a trial price.
+Prices are shown in CNY per 1M tokens and are a snapshot. See the pricing page and model plaza for live prices, peak-hour pricing and group availability.
 
 - DeepSeek V4.1 1214 supports streaming, tool calling and up to 32 images on the stable plan (4 images on the special plan).
 - GLM 5.3 Flash supports image input and tool calling.
 - Kimi 3.1 Pro supports image input (no video) and up to 64 tools per session.
 
 All listed models use abliterated weights: refusal behaviour is reduced at the weight level, not by prompt tricks, and outputs are not rewritten. Low refusal does not mean every request will be answered; use the service for lawful purposes only.
+
+## Data retention
+
+ZRD (zero retention): prompts and model outputs are not stored and are not used for training. Metadata such as model, token counts, latency and status codes is retained short-term for billing, reconciliation, troubleshooting and abuse prevention. See [data processing and retention](https://www.fp16ai.com/legal/data-processing.html).
 
 ## Quick start
 
@@ -110,6 +114,7 @@ console.log(data.choices[0].message.content);
 - [Cost calculator](https://www.fp16ai.com/tools/cost-calculator.html)
 - [Acceptable use policy](https://www.fp16ai.com/legal/aup.html)
 - [Privacy policy](https://www.fp16ai.com/legal/privacy.html)
+- [Data processing and retention](https://www.fp16ai.com/legal/data-processing.html)
 
 ## License
 
