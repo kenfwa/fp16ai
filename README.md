@@ -14,8 +14,8 @@ OpenAI-compatible API for abliterated (low-refusal) DeepSeek, GLM and Kimi model
 
 | Model | Model ID | Context | Max output | Input (CNY / 1M) | Output (CNY / 1M) |
 |---|---|---|---:|---:|---:|
-| DeepSeek V4.1 1214 (stable) | `deepseek-v4.1-flash-1214-cyber` | 1M | 128K | 1.65 | 5.5 |
-| DeepSeek V4.1 1214 (special) | `deepseek-v4.1-flash-1214-un` | 900K | 128K | from 0.56 | from 2.66 |
+| DeepSeek V4.1 1214 (stable) | `deepseek-v4.1-flash-1214-cyber` | 1M | 128K | 0.60 | 2.00 |
+| DeepSeek V4.1 1214 (low-price promo) | `deepseek-v4.1-flash-1214-cyber2` | per model plaza | 128K | 0.70 | 2.80 |
 | GLM 5.3 | `glm-5.3-cyber` | 1M | 128K | 8.8 | 22 |
 | GLM 5.3 Flash | `glm-5.3-flash-cyber` | 1M | 128K | 1.32 | 4.4 |
 | Kimi 3.1 Pro | `kimi-k3.1-pro-ad` | 1M | 128K | 24.2 | 44 |
@@ -42,7 +42,7 @@ curl https://www.fp16ai.com/v1/chat/completions \
   -H "Authorization: Bearer $FP16AI_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-    "model": "deepseek-v4.1-flash-1214-un",
+    "model": "deepseek-v4.1-flash-1214-cyber",
     "messages": [{"role": "user", "content": "Hello"}],
     "stream": false
   }'
@@ -57,7 +57,7 @@ import urllib.request
 
 api_key = os.environ["FP16AI_API_KEY"]
 payload = {
-    "model": "deepseek-v4.1-flash-1214-un",
+    "model": "deepseek-v4.1-flash-1214-cyber",
     "messages": [{"role": "user", "content": "Hello"}],
     "stream": False,
 }
@@ -88,7 +88,7 @@ const res = await fetch("https://www.fp16ai.com/v1/chat/completions", {
     "Content-Type": "application/json",
   },
   body: JSON.stringify({
-    model: "deepseek-v4.1-flash-1214-un",
+    model: "deepseek-v4.1-flash-1214-cyber",
     messages: [{ role: "user", content: "Hello" }],
     stream: false,
   }),

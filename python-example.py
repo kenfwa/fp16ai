@@ -4,7 +4,7 @@ import urllib.request
 
 api_key = os.environ["FP16AI_API_KEY"]
 payload = {
-    "model": "deepseek-v4.1-flash-1214-un",
+    "model": "deepseek-v4.1-flash-1214-cyber",
     "messages": [{"role": "user", "content": "Hello"}],
     "stream": False,
 }

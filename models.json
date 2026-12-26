@@ -9,7 +9,7 @@
   "currency": "CNY",
   "price_unit": "per 1M tokens",
   "data_policy": "ZRD (zero retention): prompts and model outputs are not stored; metadata is retained short-term for billing, reconciliation, troubleshooting and abuse prevention.",
-  "updated": "2026-12-24",
+  "updated": "2026-12-27",
   "models": [
     {
       "id": "deepseek-v4.1-flash-1214-cyber",
@@ -17,19 +17,19 @@
       "plan": "stable",
       "context": "1M",
       "max_output": "128K",
-      "input": 1.65,
-      "output": 5.5,
-      "cache_read": 0.4
+      "input": 0.6,
+      "output": 2,
+      "cache_read": 0.144
     },
     {
-      "id": "deepseek-v4.1-flash-1214-un",
+      "id": "deepseek-v4.1-flash-1214-cyber2",
       "name": "DeepSeek V4.1 1214",
-      "plan": "special (off-peak from-price)",
-      "context": "900K",
+      "plan": "low-price promo",
+      "context": "as shown in model plaza",
       "max_output": "128K",
-      "input": 0.56,
-      "output": 2.66,
-      "cache_read": 0.19
+      "input": 0.7,
+      "output": 2.8,
+      "cache_read": 0.014
     },
     {
       "id": "glm-5.3-cyber",

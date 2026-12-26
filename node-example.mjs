@@ -8,7 +8,7 @@ const res = await fetch("https://www.fp16ai.com/v1/chat/completions", {
     "Content-Type": "application/json",
   },
   body: JSON.stringify({
-    model: "deepseek-v4.1-flash-1214-un",
+    model: "deepseek-v4.1-flash-1214-cyber",
     messages: [{ role: "user", content: "Hello" }],
     stream: false,
   }),
