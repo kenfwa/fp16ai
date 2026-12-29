@@ -14,15 +14,18 @@ OpenAI-compatible API for abliterated (low-refusal) DeepSeek, GLM and Kimi model
 
 | Model | Model ID | Context | Max output | Input (CNY / 1M) | Output (CNY / 1M) |
 |---|---|---|---:|---:|---:|
-| DeepSeek V4.1 1214 (stable) | `deepseek-v4.1-flash-1214-cyber` | 1M | 128K | 0.60 | 2.00 |
+| DeepSeek V4.1 1214 (stable) | `deepseek-v4.1-flash-1214-cyber` | 1M | 128K | 0.75 | 2.50 |
 | DeepSeek V4.1 1214 (low-price promo) | `deepseek-v4.1-flash-1214-cyber2` | per model plaza | 128K | 0.70 | 2.80 |
+| DeepSeek V4.1 1214 (budget 900K, off-peak) | `deepseek-v4.1-flash-1214-un` | 900K | 128K | from 0.56 | from 2.66 |
+| GLM 5.4 | `glm-5.4-cyber` | 1M | 128K | 8.8 | 28.6 |
 | GLM 5.3 | `glm-5.3-cyber` | 1M | 128K | 8.8 | 22 |
 | GLM 5.3 Flash | `glm-5.3-flash-cyber` | 1M | 128K | 1.32 | 4.4 |
 | Kimi 3.1 Pro | `kimi-k3.1-pro-ad` | 1M | 128K | 24.2 | 44 |
 
-Prices are shown in CNY per 1M tokens and are a snapshot. See the pricing page and model plaza for live prices, peak-hour pricing and group availability.
+Prices are shown in CNY per 1M tokens and are a snapshot. See the pricing page and model plaza for live prices, peak-hour pricing and group availability. The budget 900K plan uses off-peak pricing and may rise during 09:00-18:00 Asia/Shanghai peak hours.
 
 - DeepSeek V4.1 1214 supports streaming, tool calling and up to 32 images on the stable plan (4 images on the special plan).
+- GLM 5.4 supports 1M context and 128K output; image, video and file input follow the model plaza.
 - GLM 5.3 Flash supports image input and tool calling.
 - Kimi 3.1 Pro supports image input (no video) and up to 64 tools per session.
 
