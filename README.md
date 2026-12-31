@@ -109,6 +109,13 @@ console.log(data.choices[0].message.content);
 - [`python-example.py`](python-example.py) — Python standard-library example.
 - [`node-example.mjs`](node-example.mjs) — Node.js built-in fetch example.
 
+## Tools
+
+- [OpenAPI 3.1 spec](https://github.com/kenfwa/fp16ai-openapi)
+- [MCP server](https://github.com/kenfwa/fp16ai-mcp)
+- [Python SDK / setup-fp16ai CLI](https://github.com/kenfwa/fp16ai-python)
+- [SillyTavern provider extension](https://github.com/kenfwa/fp16ai-sillytavern)
+
 ## Links
 
 - [Docs](https://www.fp16ai.com/docs/)
